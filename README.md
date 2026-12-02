@@ -56,3 +56,7 @@ for all installed kernels.
 ## License
 
 GPL-2.0-or-later, same as tuxedo-drivers.
+
+## Support
+
+If this saved you some time, you can [buy me a coffee on Ko-fi](https://ko-fi.com/zonya2026).
