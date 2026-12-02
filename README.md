@@ -1,7 +1,7 @@
 # GIGABYTE G5 MF5 keyboard backlight on Linux (TUXEDO drivers + Control Center)
 
 **TL;DR: the TUXEDO drivers (`tuxedo-drivers`) and TUXEDO Control Center (TCC)
-work on the GIGABYTE G5 MF5 / G5 MF.** This tiny patch is all that is needed to
+work on the GIGABYTE G5 MF5.** This tiny patch is all that is needed to
 get the RGB keyboard backlight (colour, brightness, effects) working on Linux
 (Ubuntu, Pop!_OS, Debian and derivatives).
 
