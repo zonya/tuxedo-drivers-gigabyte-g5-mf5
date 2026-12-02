@@ -1,0 +1,38 @@
+Allow tuxedo-drivers on GIGABYTE G5 MF5
+
+The G5 MF5 is a Clevo/Uniwill barebone sold under the GIGABYTE brand. ACPI
+device CLV0001 is present and clevo_acpi/clevo_keyboard drives the RGB
+keyboard backlight correctly, but tuxedo_is_compatible() only accepts machines
+whose DMI strings contain "TUXEDO", so every module refuses to bind with
+-ENODEV ("No such device").
+
+Reapply after every tuxedo-drivers package upgrade:
+
+    V=$(dkms status tuxedo-drivers | head -1 | cut -d/ -f2 | cut -d, -f1)
+    sudo patch -p1 -d /usr/src/tuxedo-drivers-$V < ~/tuxedo-drivers-gigabyte-g5-mf5.patch
+    for K in $(ls /lib/modules); do
+        sudo dkms build   -m tuxedo-drivers -v $V -k $K --force
+        sudo dkms install -m tuxedo-drivers -v $V -k $K --force
+    done
+
+Note: "dkms install --force" alone will NOT recompile - "dkms build --force"
+must run first, otherwise the stale object is reinstalled.
+
+--- a/tuxedo_compatibility_check/tuxedo_compatibility_check.c
++++ b/tuxedo_compatibility_check/tuxedo_compatibility_check.c
+@@ -216,6 +216,15 @@
+ 			DMI_MATCH(DMI_CHASSIS_VENDOR, "TUXEDO"),
+ 		},
+ 	},
++	// Local addition: Clevo/Uniwill barebone sold under the GIGABYTE brand.
++	// CLV0001 is present and the clevo_acpi path drives the RGB backlight,
++	// but the DMI strings carry the OEM name instead of TUXEDO.
++	{
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "GIGABYTE"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "G5 MF5"),
++		},
++	},
+ 	{ }
+ };
+ 
